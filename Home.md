@@ -8,7 +8,10 @@ The following queries power the provided screenshot examples, based on the [onti
 
 ![image](https://user-images.githubusercontent.com/1423657/32409700-ef67af3e-c1b0-11e7-80d6-cf75172f9f38.png)
 
-#### Chart
+---------------------
+
+#### Chart Example
+![image](https://user-images.githubusercontent.com/1423657/32409943-84bb92e4-c1b6-11e7-9a79-659e26bac45f.png)
 ```
 SELECT 
     t, 
@@ -32,7 +35,8 @@ GROUP BY t
 ORDER BY t ASC
 ```
 
-#### Table
+#### Table Example
+![image](https://user-images.githubusercontent.com/1423657/32409937-5d0ce874-c1b6-11e7-8f39-f333d47eb817.png)
 ```
 SELECT
     rand() Time, /* fake timestamp value */
@@ -43,7 +47,8 @@ GROUP BY
     Carrier
 ```
 
-#### Pie
+#### Pie Example
+![image](https://user-images.githubusercontent.com/1423657/32410028-19c33b66-c1b8-11e7-85a3-4e92b2c87c90.png)
 ```
 SELECT
     1, /* fake timestamp value */

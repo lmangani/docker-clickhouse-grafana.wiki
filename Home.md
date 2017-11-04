@@ -4,7 +4,7 @@ This Docker container provides an integrated ClickHouse + Grafana pair for devel
 
 
 ### ReadMe Examples
-The following queries power the provided examples, based on the ```ontime``` demo dataset.
+The following queries power the provided examples, based on the [ontime](https://clickhouse.yandex/docs/en/getting_started/example_datasets/ontime.html) demo dataset.
 
 #### Chart
 ```

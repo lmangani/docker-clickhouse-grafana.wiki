@@ -136,34 +136,33 @@ for i in *.zip; do echo $i; unzip -cq $i '*.csv' | sed 's/\.00//g' | clickhouse-
 ----------
 
 ## Queries
-Queries:
 
-Q0.
+#### Q0. Test Count
 ```
 select avg(c1) from (select Year, Month, count(*) as c1 from ontime group by Year, Month);
 ```
 
-Q1. Count flights per day from 2000 to 2008 years
+#### Q1. Count flights per day from 2000 to 2008 years
 ```
 SELECT DayOfWeek, count(*) AS c FROM ontime WHERE Year >= 2000 AND Year <= 2008 GROUP BY DayOfWeek ORDER BY c DESC;
 ```
 
-Q2. Count of flights delayed more than 10min per day of week for 2000-2008 years
+#### Q2. Count of flights delayed more than 10min per day of week for 2000-2008 years
 ```
 SELECT DayOfWeek, count(*) AS c FROM ontime WHERE DepDelay>10 AND Year >= 2000 AND Year <= 2008 GROUP BY DayOfWeek ORDER BY c DESC
 ```
 
-Q3. Count of delays per airport for years 2000-2008
+#### Q3. Count of delays per airport for years 2000-2008
 ```
 SELECT Origin, count(*) AS c FROM ontime WHERE DepDelay>10 AND Year >= 2000 AND Year <= 2008 GROUP BY Origin ORDER BY c DESC LIMIT 10
 ```
 
-Q4. Count of delays per Carrier for 2007 year
+#### Q4. Count of delays per Carrier for 2007 year
 ```
 SELECT Carrier, count(*) FROM ontime WHERE DepDelay>10  AND Year = 2007 GROUP BY Carrier ORDER BY count(*) DESC
 ```
 
-Q5. Percentage of delays for each carrier for 2007 year.
+#### Q5. Percentage of delays for each carrier for 2007 year.
 ```
 SELECT Carrier, c, c2, c*1000/c2 as c3
 FROM
@@ -193,7 +192,7 @@ More optimal version of same query:
 SELECT Carrier, avg(DepDelay > 10) * 1000 AS c3 FROM ontime WHERE Year = 2007 GROUP BY Carrier ORDER BY Carrier
 ```
 
-Q6. Let’s try the same query for wide range of years 2000-2008.
+#### Q6. Let’s try the same query for wide range of years 2000-2008.
 ```
 SELECT Carrier, c, c2, c*1000/c2 as c3
 FROM
@@ -222,7 +221,7 @@ More optimal version of same query:
 SELECT Carrier, avg(DepDelay > 10) * 1000 AS c3 FROM ontime WHERE Year >= 2000 AND Year <= 2008 GROUP BY Carrier ORDER BY Carrier
 ```
 
-Q7. Percent of delayed (more 10mins) flights per year.
+#### Q7. Percent of delayed (more 10mins) flights per year.
 ```
 SELECT Year, c1/c2
 FROM
@@ -249,17 +248,17 @@ More optimal version of same query:
 SELECT Year, avg(DepDelay > 10) FROM ontime GROUP BY Year ORDER BY Year
 ```
 
-Q8. Most popular destination in sense count of direct connected cities for different range of years.
+#### Q8. Most popular destination in sense count of direct connected cities for different range of years.
 ```
 SELECT DestCityName, uniqExact(OriginCityName) AS u FROM ontime WHERE Year >= 2000 and Year <= 2010 GROUP BY DestCityName ORDER BY u DESC LIMIT 10;
 ```
 
-Q9.
+#### Q9.
 ```
 select Year, count(*) as c1 from ontime group by Year;
 ```
 
-Q10.
+#### Q10.
 ```
 select
    min(Year), max(Year), Carrier, count(*) as cnt,
@@ -276,7 +275,7 @@ ORDER by rate DESC
 LIMIT 1000;
 ```
 
-Bonus:
+#### Bonus:
 ```
 SELECT avg(cnt) FROM (SELECT Year,Month,count(*) AS cnt FROM ontime WHERE DepDel15=1 GROUP BY Year,Month)
 

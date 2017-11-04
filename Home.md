@@ -1,1 +1,42 @@
-Welcome to the docker-clickhouse-grafana wiki!
+# ClickHouse-Grafana
+
+This Docker container provides an integrated ClickHouse + Grafana pair for development.
+
+
+### ReadMe Examples
+The following queries power the provided examples, based on the ```ontime``` demo dataset.
+
+#### Chart
+```
+SELECT 
+    t, 
+    groupArray((Carrier, c)) AS groupArr
+FROM 
+(
+    SELECT 
+        (intDiv(toUInt32(ArrTime), 60) * 60) * 1000 AS t, 
+        Carrier, 
+        count(*) AS c
+    FROM ontime 
+    ANY INNER JOIN ontime USING (Carrier)
+    GROUP BY 
+        t, 
+        Carrier
+    ORDER BY 
+        t ASC, 
+        Carrier ASC
+) 
+GROUP BY t
+ORDER BY t ASC
+```
+
+#### Table
+```
+SELECT
+    rand() Time, /* fake timestamp value */
+    Carrier,
+    sum(ArrDelayMinutes>30) as flights_delayed
+FROM ontime
+GROUP BY
+    Carrier
+```

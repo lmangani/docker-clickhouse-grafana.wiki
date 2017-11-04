@@ -42,3 +42,20 @@ FROM ontime
 GROUP BY
     Carrier
 ```
+
+#### Pie
+```
+SELECT
+    1, /* fake timestamp value */
+    groupArray((Carrier,  Reqs))
+FROM
+(
+    SELECT
+        Carrier,
+        sum(ArrDelayMinutes) AS Reqs
+    FROM ontime
+    GROUP BY Carrier
+    ORDER BY Reqs desc
+    LIMIT 5
+)
+```

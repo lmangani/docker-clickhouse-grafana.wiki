@@ -1,10 +1,10 @@
 # ClickHouse-Grafana
 
-This Docker container provides an integrated ClickHouse + Grafana pair for development.
+This Docker container provides an integrated ClickHouse + Grafana pair for development. 
 
 
 ### ReadMe Examples
-The following queries power the provided examples, based on the [ontime](https://clickhouse.yandex/docs/en/getting_started/example_datasets/ontime.html) demo dataset.
+The following queries power the provided screenshot examples, based on the [ontime](https://clickhouse.yandex/docs/en/getting_started/example_datasets/ontime.html) demo dataset. To insert the required data in ClickHouse, please follow the dedicated [tutorial](https://github.com/lmangani/docker-clickhouse-grafana/wiki/ClickHouse-Tutorial) first.
 
 #### Chart
 ```
